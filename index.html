@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학급 야자 체크 시스템</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>학급 야자 체크 시스템</h1>
+            <button id="adminLoginBtn" class="admin-btn">관리자 로그인</button>
+        </header>
+
+        <main>
+            <div id="studentForm" class="form-container">
+                <h2>야자 참가 신청</h2>
+                <form id="attendanceForm">
+                    <div class="input-group">
+                        <label for="studentName">이름</label>
+                        <input type="text" id="studentName" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="studentId">학번</label>
+                        <input type="text" id="studentId" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="yazaType">야자 종류</label>
+                        <select id="yazaType" required>
+                            <option value="">선택하세요</option>
+                            <option value="1차">1차 야자</option>
+                            <option value="2+3">(2+3) 야자</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="attendance">참가 여부</label>
+                        <select id="attendance" required>
+                            <option value="">선택하세요</option>
+                            <option value="참가">참가</option>
+                            <option value="불참">불참</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">제출</button>
+                </form>
+            </div>
+
+            <div id="adminPanel" class="admin-panel hidden">
+                <h2>관리자 패널</h2>
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3>총 인원</h3>
+                        <span id="totalCount">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>참가 인원</h3>
+                        <span id="attendCount">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>불참 인원</h3>
+                        <span id="absentCount">0</span>
+                    </div>
+                </div>
+                
+                <div class="lists-container">
+                    <div class="list-section">
+                        <h3>참가 인원</h3>
+                        <div id="attendList" class="student-list"></div>
+                    </div>
+                    <div class="list-section">
+                        <h3>불참 인원</h3>
+                        <div id="absentList" class="student-list"></div>
+                    </div>
+                </div>
+                
+                <button id="logoutBtn" class="logout-btn">로그아웃</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- 관리자 로그인 모달 -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>관리자 로그인</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <label for="adminEmail">이메일</label>
+                    <input type="email" id="adminEmail" required>
+                </div>
+                <div class="input-group">
+                    <label for="adminPassword">비밀번호</label>
+                    <input type="password" id="adminPassword" required>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="submit-btn">로그인</button>
+                    <button type="button" id="cancelLogin" class="cancel-btn">취소</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
